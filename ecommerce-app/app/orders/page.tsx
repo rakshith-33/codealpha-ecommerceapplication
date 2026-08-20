@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Link from "next/link";
 import { ArrowLeft, Package, ShoppingBag } from "lucide-react";
+import { formatCurrency } from "@/lib/utils";
 
 type OrderItem = {
   product: string;
@@ -177,7 +178,7 @@ export default function OrdersPage() {
                     </span>
 
                     <p className="text-lg font-black">
-                      ${order.totalAmount.toFixed(2)}
+                      {formatCurrency(order.totalAmount)}
                     </p>
                   </div>
                 </div>
@@ -205,10 +206,7 @@ export default function OrdersPage() {
                       </div>
 
                       <p className="font-bold">
-                        $
-                        {(
-                          item.price * item.quantity
-                        ).toFixed(2)}
+                        {formatCurrency(item.price * item.quantity)}
                       </p>
                     </div>
                   ))}

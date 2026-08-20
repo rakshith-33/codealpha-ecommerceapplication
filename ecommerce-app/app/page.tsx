@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCartStore } from "@/store/cartStore";
+import { formatCurrency } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -112,7 +113,7 @@ const [showAccount, setShowAccount] = useState(false);
       <div className="bg-zinc-950 px-4 py-2 text-center text-xs font-medium text-white">
         <span className="inline-flex items-center gap-2">
           <Zap size={13} />
-          Free shipping on orders over $75
+              Free shipping on orders over {formatCurrency(75)}
         </span>
       </div>
 
@@ -438,12 +439,12 @@ const [showAccount, setShowAccount] = useState(false);
 
               <div className="mt-3 flex items-center gap-2">
                 <span className="font-bold">
-                  ${product.price}
+                  {formatCurrency(product.price)}
                 </span>
 
                 {product.oldPrice && (
                   <span className="text-sm text-zinc-400 line-through">
-                    ${product.oldPrice}
+                    {formatCurrency(product.oldPrice)}
                   </span>
                 )}
               </div>

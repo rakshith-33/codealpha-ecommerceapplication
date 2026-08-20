@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Minus, Plus, Trash2 } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
+import { formatCurrency } from "@/lib/utils";
 
 export default function CartPage() {
   const items = useCartStore((state) => state.items);
@@ -135,10 +136,7 @@ export default function CartPage() {
                       </div>
 
                       <p className="font-bold">
-                        $
-                        {(item.price * item.quantity).toFixed(
-                          2
-                        )}
+                        {formatCurrency(item.price * item.quantity)}
                       </p>
                     </div>
                   </div>
@@ -159,7 +157,7 @@ export default function CartPage() {
             <div className="mt-8 space-y-4 text-sm">
               <div className="flex justify-between text-zinc-400">
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{formatCurrency(subtotal)}</span>
               </div>
 
               <div className="flex justify-between text-zinc-400">
@@ -170,7 +168,7 @@ export default function CartPage() {
               <div className="border-t border-zinc-800 pt-4">
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>{formatCurrency(subtotal)}</span>
                 </div>
               </div>
             </div>

@@ -7,6 +7,7 @@ import axios from "axios";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
+import { formatCurrency } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -258,7 +259,7 @@ export default function CheckoutPage() {
               >
                 {loading
                   ? "Placing order..."
-                  : `Place order · $${subtotal.toFixed(2)}`}
+                  : `Place order · ${formatCurrency(subtotal)}`}
               </button>
             </form>
           </section>
@@ -291,10 +292,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <p className="text-sm font-bold">
-                    $
-                    {(item.price * item.quantity).toFixed(
-                      2
-                    )}
+                    {formatCurrency(item.price * item.quantity)}
                   </p>
                 </div>
               ))}
@@ -307,7 +305,7 @@ export default function CheckoutPage() {
                 </span>
 
                 <span className="font-bold">
-                  ${subtotal.toFixed(2)}
+                  {formatCurrency(subtotal)}
                 </span>
               </div>
 
@@ -325,7 +323,7 @@ export default function CheckoutPage() {
                 <span className="font-bold">Total</span>
 
                 <span className="text-xl font-black">
-                  ${subtotal.toFixed(2)}
+                  {formatCurrency(subtotal)}
                 </span>
               </div>
             </div>
